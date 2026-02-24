@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VinArte | Cultura Líquida</title>
+    <style>
+        /* Estilos Generales */
+        :root {
+            --primary: #722F37; /* Color Merlot */
+            --secondary: #F4F1EA; /* Color Crema/Papel */
+            --text: #2C2C2C;
+            --accent: #D4AF37; /* Dorado apagado */
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            background-color: var(--secondary);
+            line-height: 1.6;
+        }
+
+        /* Tipografía */
+        h1, h2, h3 { font-family: 'Georgia', serif; font-weight: normal; }
+        
+        /* Navegación */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; color: var(--primary); }
+        .nav-links a { margin-left: 20px; text-decoration: none; color: var(--text); font-size: 0.9rem; }
+        .btn-nav {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .btn-nav:hover { background-color: #5a232b; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 30px; }
+        .cta-button {
+            background-color: var(--accent);
+            color: var(--text);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 80px 10%;
+            text-align: center;
+            background: white;
+        }
+        .feature-item h3 { color: var(--primary); margin-top: 15px; }
+
+        /* Blog Preview */
+        .blog-preview { padding: 80px 10%; background-color: var(--secondary); }
+        .section-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; color: var(--primary); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card-content { padding: 20px; }
+        .card h4 { margin: 0 0 10px 0; color: var(--primary); }
+        .tag { font-size: 0.8rem; text-transform: uppercase; color: #888; letter-spacing: 1px; }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .newsletter h2 { font-size: 2.5rem; color: var(--accent); }
+        .form-box {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        input[type="email"] {
+            padding: 15px;
+            width: 300px;
+            border: none;
+            border-radius: 4px;
+        }
+        button[type="submit"] {
+            padding: 15px 30px;
+            background-color: var(--accent);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #888;
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { flex-direction: column; gap: 15px; }
+            .nav-links a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VinArte.</div>
+        <div class="nav-links">
+            <a href="#">Guías</a>
+            <a href="#">Maridaje</a>
+            <a href="#">Regiones</a>
+            <a href="#" class="btn-nav">Suscríbete</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Descubre el Arte detrás de la Copa</h1>
+        <p>Tu guía definitiva para entender, catar y disfrutar el mundo del vino. Sin tecnicismos, solo pasión.</p>
+        <a href="#newsletter" class="cta-button">Empezar a leer</a>
+    </section>
+
+    <section class="features">
+        <div class="feature-item">
+            <div style="font-size: 2rem;">🍷</div>
+            <h3>Catas Simplificadas</h3>
+            <p>Aprende a diferenciar notas y aromas con nuestras guías paso a paso.</p>
+        </div>
+        <div class="feature-item">
+            <div style="font-size: 2rem;">🧀</div>
+            <h3>Maridaje Real</h3>
+            <p>Desde quesos finos hasta pizza del viernes noche. Encuentra la pareja perfecta.</p>
+        </div>
+        <div class="feature-item">
+            <div style="font-size: 2rem;">🌍</div>
+            <h3>Rutas de Vino</h3>
+            <p>Descubre las regiones vitivinícolas más impresionantes y sus historias.</p>
+        </div>
+    </section>
+
+    <section class="blog-preview">
+        <h2 class="section-title">Últimas Publicaciones</h2>
+        <div class="grid">
+            <article class="card">
+                <div style="height: 200px; background-color: #ddd; background-image: url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'); background-size: cover;"></div>
+                <div class="card-content">
+                    <span class="tag">Guía</span>
+                    <h4>¿Decantar o no decantar?</h4>
+                    <p>La verdad sobre cuándo tu vino realmente necesita aire antes de servirlo.</p>
+                </div>
+            </article>
+            <article class="card">
+                <div style="height: 200px; background-color: #ddd; background-image: url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'); background-size: cover;"></div>
+                <div class="card-content">
+                    <span class="tag">Tendencias</span>
+                    <h4>Vinos Naranjas: ¿Qué son?</h4>
+                    <p>Exploramos el auge de los vinos de contacto con pieles y por qué deberías probarlos.</p>
+                </div>
+            </article>
+            <article class="card">
+                <div style="height: 200px; background-color: #ddd; background-image: url('https://images.unsplash.com/photo-1559563362-c667ba5f5480?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'); background-size: cover;"></div>
+                <div class="card-content">
+                    <span class="tag">Selección</span>
+                    <h4>5 Tintos por menos de 20€</h4>
+                    <p>Joyas ocultas en el supermercado que saben a lujo absoluto.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+        <h2>Mejora tu paladar gratis</h2>
+        <p>Únete a nuestra lista y recibe el E-book <strong>"El Kit del Catador: 7 Pasos Esenciales"</strong> directamente en tu correo.</p>
+        <div class="form-box">
+            <input type="email" placeholder="Introduce tu email...">
+            <button type="submit">¡Lo quiero!</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>VinArte © 2024. Bebe con responsabilidad y curiosidad.</p>
+        <p style="opacity: 0.6; font-size: 0.8rem;">Aviso Legal | Privacidad</p>
+    </footer>
+
+</body>
+</html>
